@@ -4,9 +4,9 @@ import "./App.css"
 function App() {
   return (
     <div>
-      hello
       <Card title="Star Wars" />
       <Card title="Avatar" />
+      <Card title="The Lion King" />
     </div>
   )
 }
