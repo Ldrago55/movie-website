@@ -4,7 +4,8 @@ function App() {
   return (
     <div>
       hello
-      <Card/>
+      <Card title="Star Wars" />
+      <Card title="Avatar" />
     </div>
   )
 }

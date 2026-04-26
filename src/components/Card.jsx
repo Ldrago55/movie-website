@@ -1,7 +1,7 @@
-const Card = () => {
+const Card = (props) => {
     return (
         <div>
-            <h2>Card Component</h2>
+            <h2>{props.title}</h2>
         </div>
     )
 }
