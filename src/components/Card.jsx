@@ -1,7 +1,11 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const Card = (props) => {
     const [hasLiked, setHasLiked] = useState(false);
+
+    useEffect(() => {
+        console.log(`${props.title} has been liked: ${hasLiked}`);
+    }, [hasLiked])
 
     return (
         <div className="flex justify-center m-2">
