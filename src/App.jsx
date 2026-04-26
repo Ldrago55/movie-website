@@ -1,4 +1,5 @@
 import Card from "./components/Card"
+import Search from "./components/Search"
 import "./App.css"
 
 function App() {
@@ -15,6 +16,8 @@ function App() {
           Without the Hassle
         </h1>
       </header>
+
+      <Search />
     </div>
   )
 }
