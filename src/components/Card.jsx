@@ -13,7 +13,7 @@ const Card = (props) => {
             <div className="border rounded-2xl p-2 px-5" onClick={() => {setCount(count + 1)}}>
                 <h2 className="text-2xl text-blue-500 m-2 text-center">{props.title} <br /> {count}</h2>
                 <button
-                className="text-white p-2 bg-blue-400 hover:bg-blue-600 rounded-lg"
+                className="btn btn-accent"
                 onClick={() => {setHasLiked(!hasLiked)}}>
                     {/* jsx */}
                     {hasLiked ? "Dislike" : "Like"}
