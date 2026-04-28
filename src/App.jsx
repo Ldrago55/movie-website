@@ -69,7 +69,7 @@ function App() {
       ) : (
         <ul>
           {movieList.map((movie) => {
-            return <li>{movie.title}</li>
+            return <p key={movie.id}>{movie.title}</p>
           })}
         </ul>
       )}
