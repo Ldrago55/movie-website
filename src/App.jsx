@@ -17,6 +17,7 @@ const API_OPTIONS = {
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [movieList, setMovieList] = useState([]);
 
   const fetchMovies = async () => {
     try {
@@ -30,6 +31,7 @@ function App() {
 
       const data = await response.json();
       console.log(data);
+      setMovieList(data.results);
 
     } catch(error) {
       console.error(`Error fetching movies: ${error}`);
@@ -39,6 +41,10 @@ function App() {
   useEffect(() => {
     fetchMovies();
   }, [])
+
+  useEffect(() => {
+    console.log(movieList);
+  }, [movieList])
 
   return (
     <div className="min-h-screen bg-[url('./hero-bg.png')] bg-center bg-cover">
