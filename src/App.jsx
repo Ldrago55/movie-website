@@ -1,4 +1,3 @@
-import Card from "./components/Card"
 import Search from "./components/Search"
 import "./App.css"
 import { useEffect, useState } from "react"
