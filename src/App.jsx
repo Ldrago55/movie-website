@@ -18,6 +18,7 @@ const API_OPTIONS = {
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [movieList, setMovieList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetchMovies = async () => {
     try {
@@ -35,6 +36,8 @@ function App() {
 
     } catch(error) {
       console.error(`Error fetching movies: ${error}`);
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -42,9 +45,6 @@ function App() {
     fetchMovies();
   }, [])
 
-  useEffect(() => {
-    console.log(movieList);
-  }, [movieList])
 
   return (
     <div className="min-h-screen bg-[url('./hero-bg.png')] bg-center bg-cover">
@@ -63,6 +63,16 @@ function App() {
       <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
       <h3>{searchTerm}</h3>
+
+      {isLoading ? (
+        <p>Loading...</p>
+      ) : (
+        <ul>
+          {movieList.map((movie) => {
+            return <li>{movie.title}</li>
+          })}
+        </ul>
+      )}
     </div>
   )
 }
