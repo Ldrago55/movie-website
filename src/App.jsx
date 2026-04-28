@@ -65,7 +65,8 @@ function App() {
       <h3>{searchTerm}</h3>
 
       {isLoading ? (
-        <p>Loading...</p>
+        // loading spinner
+        <span className="loading loading-spinner"></span>
       ) : (
         <ul>
           {movieList.map((movie) => {
