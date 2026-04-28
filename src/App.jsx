@@ -1,4 +1,5 @@
 import Search from "./components/Search"
+import MovieCard from "./components/MovieCard";
 import "./App.css"
 import { useEffect, useState } from "react"
 
@@ -63,13 +64,14 @@ function App() {
 
       <h3>{searchTerm}</h3>
 
+
       {isLoading ? (
         // loading spinner
         <span className="loading loading-spinner"></span>
       ) : (
         <ul>
           {movieList.map((movie) => {
-            return <p key={movie.id}>{movie.title}</p>
+            return (<MovieCard key={movie.id} movie={movie}/>);
           })}
         </ul>
       )}
