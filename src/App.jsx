@@ -1,11 +1,11 @@
 import Card from "./components/Card"
 import Search from "./components/Search"
 import "./App.css"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const API_BASE_URL = "https://api.themoviedb.org/3";
 
-const API_KEY = import.meta.env.TMDB_API_KEY;
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
 const API_OPTIONS = {
   method: 'GET',
@@ -17,6 +17,28 @@ const API_OPTIONS = {
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+
+  const fetchMovies = async () => {
+    try {
+      const endpoint = `${API_BASE_URL}/discover/movie`;
+      // fetch movies
+      const response = await fetch(endpoint, API_OPTIONS);
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch movies');
+      }
+
+      const data = await response.json();
+      console.log(data);
+
+    } catch(error) {
+      console.error(`Error fetching movies: ${error}`);
+    }
+  }
+
+  useEffect(() => {
+    fetchMovies();
+  }, [])
 
   return (
     <div className="min-h-screen bg-[url('./hero-bg.png')] bg-center bg-cover">
